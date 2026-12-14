@@ -77,6 +77,7 @@
 
     <Grid Height="150"
           PreviewMouseLeftButtonDown="Root_PreviewMouseLeftButtonDown"
+          PreviewMouseLeftButtonUp="Root_PreviewMouseLeftButtonUp"
           PreviewMouseMove="Root_PreviewMouseMove">
         <Button Content="{Binding}" Command="{Binding Copy}" CommandParameter="{Binding}" Padding="5" Margin="5">
             <Button.Style>

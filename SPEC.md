@@ -91,7 +91,10 @@ dragged tile will land - hovering the left half inserts before that tile,
 the right half inserts after, regardless of which direction it was dragged
 from. The indicator (and the drop itself) is suppressed for a position that
 wouldn't actually move the tile - dropping it on itself, or on the near
-side of its immediate neighbour on either side.
+side of its immediate neighbour on either side. A drag only starts once
+the mouse has moved three times Windows' drag distance (about 12 px) with
+the button held, so a slightly wobbly click still copies the snippet
+instead of turning into a drag that goes nowhere.
 
 **Categories.** Snippets are organized into user-defined categories, shown
 as an accordion: each category is a full-width, expandable/collapsible
