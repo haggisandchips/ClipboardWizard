@@ -5,6 +5,13 @@ Notable changes to Clipboard Wizard. Format loosely follows
 
 ## [Unreleased]
 
+### Added
+
+- Image snippets have a magnifying-glass button on their tile that opens a
+  resizable image viewer. It opens fitted to the window, and zooms (toolbar,
+  Ctrl+mouse wheel, Ctrl+0/1/plus/minus) up to actual size and beyond, with
+  scrolling and drag-to-pan.
+
 ### Changed
 
 - Buttons that open the New Snippet dialog now show a **+** instead of a
@@ -12,6 +19,11 @@ Notable changes to Clipboard Wizard. Format loosely follows
   outlined clipboard instead of a **+**.
 - A category's Edit button is now a pencil instead of a wrench, matching a
   snippet's Edit button, so the pencil means Edit everywhere.
+- The New/Edit Snippet dialog can now be resized to any size; it used to be
+  capped at 1600×800.
+- The New/Edit Snippet, New/Edit Category, Settings and Configure dialogs no
+  longer have a minimize button. Minimizing one left the main window disabled
+  behind a dialog that had shrunk out of sight, so the app looked frozen.
 - Every icon button now has a tooltip, as do the Recording toggle and New
   Category. The tooltip still shows on a disabled button and says why it
   is disabled (a locked snippet's Delete, the Lock button during its

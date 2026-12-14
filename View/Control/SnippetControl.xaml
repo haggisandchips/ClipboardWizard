@@ -181,6 +181,20 @@
                             <Button Command="{Binding Edit}" Background="Transparent" BorderThickness="0" ToolTip="Edit snippet">
                                 <fa5:FontAwesome Icon="Solid_PencilAlt" />
                             </Button>
+                            <!-- Image snippets only: text tiles have nothing to view. -->
+                            <Button Command="{Binding ViewImage}" Background="Transparent" BorderThickness="0" ToolTip="View image">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Snippet.Type}" Value="Image">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                                <fa5:FontAwesome Icon="Solid_Search" />
+                            </Button>
                         </ToolBar>
                     </ToolBarTray>
                     <ToolBarTray VerticalAlignment="Bottom" Background="Transparent" IsLocked="True" HorizontalAlignment="Right">

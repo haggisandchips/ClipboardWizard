@@ -62,7 +62,19 @@ over a dark image thumbnail.
   (auto-sized to the dialog, so it scales if the dialog is resized) and
   only the description is editable — there's no sensible way to "edit" a
   picture's pixels in a text box, so replacing the image itself still means
-  delete and copy/save a new one.
+  delete and copy/save a new one. The dialog can be resized to any size (it
+  opens at most 1600×800).
+- **View** (image snippets only, magnifying-glass icon) — opens a
+  resizable viewer window. It opens fitted to the window: large images are
+  shrunk to fit, small ones are never enlarged. Fit stays on as the window is
+  resized, until the user zooms. Zoom with the toolbar (Fit, 100%, zoom
+  out/in), Ctrl+mouse wheel (around the pointer), or Ctrl+0 (fit), Ctrl+1
+  (actual size) and Ctrl+plus/minus. 100% is actual size: one image pixel per
+  screen pixel. Anything bigger than the window scrolls, and can also be
+  dragged to pan. Esc closes it. The viewer is an ordinary window with its
+  own taskbar button: it doesn't block the main window, minimizes to the
+  taskbar, several can be open at once, and they all close when the main
+  window does.
 - **Lock** — see below.
 
 A snippet tile is reordered by **dragging and dropping it onto another

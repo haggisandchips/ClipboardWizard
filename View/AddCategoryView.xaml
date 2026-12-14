@@ -11,7 +11,7 @@
         MinWidth="320"
         SizeToContent="Height"
         WindowStartupLocation="CenterOwner"
-        d:DesignWidth="400" ShowInTaskbar="False" WindowStyle="ToolWindow" Activated="Window_Activated">
+        d:DesignWidth="400" ShowInTaskbar="False" ShowMinButton="False" WindowStyle="ToolWindow" Activated="Window_Activated">
 
     <DockPanel Margin="10">
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0 10 0 0">

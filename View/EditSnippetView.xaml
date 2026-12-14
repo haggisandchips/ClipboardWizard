@@ -7,13 +7,12 @@
         xmlns:ctrl="clr-namespace:ClipboardWizard.View.Control"
         mc:Ignorable="d"
         Title="{Binding Title}"
-        MaxHeight="800"
-        MaxWidth="1600"
         MinWidth="300"
         MinHeight="200"
+        ResizeMode="CanResizeWithGrip"
         WindowStartupLocation="CenterOwner"
         d:DesignWidth="600"
-        d:DesignHeight="400" ShowInTaskbar="False" WindowStyle="ToolWindow" Activated="Window_Activated">
+        d:DesignHeight="400" ShowInTaskbar="False" ShowMinButton="False" WindowStyle="ToolWindow" Activated="Window_Activated">
 
     <mah:MetroWindow.Resources>
         <ctrl:ImageBytesConverter x:Key="imageConverter"/>

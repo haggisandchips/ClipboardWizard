@@ -16,6 +16,18 @@ namespace ClipboardWizard.Tests.ViewModel
         }
 
         [Fact]
+        public void ViewImage_CanExecuteOnlyForAnImageSnippetWithData()
+        {
+            SnippetViewModel image = new(new Snippet { Type = SnippetType.Image, ImageData = new byte[] { 1 } }, State.Inactive, new FakeSnippetHost());
+            SnippetViewModel emptyImage = new(new Snippet { Type = SnippetType.Image }, State.Inactive, new FakeSnippetHost());
+            SnippetViewModel text = new(new Snippet { Type = SnippetType.Text, Content = "text" }, State.Inactive, new FakeSnippetHost());
+
+            Assert.True(image.ViewImage.CanExecute(null));
+            Assert.False(emptyImage.ViewImage.CanExecute(null));
+            Assert.False(text.ViewImage.CanExecute(null));
+        }
+
+        [Fact]
         public async Task DeleteSnippetAsync_DelegatesToHost()
         {
             FakeSnippetHost host = new();

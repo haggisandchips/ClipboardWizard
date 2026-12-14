@@ -1,4 +1,5 @@
 using ClipboardWizard.Model;
+using ClipboardWizard.Service;
 using ClipboardWizard.View;
 using ClipboardWizard.ViewModel.Command;
 using System;
@@ -6,6 +7,7 @@ using System.ComponentModel;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Media.Imaging;
 
 namespace ClipboardWizard.ViewModel
 {
@@ -61,6 +63,8 @@ namespace ClipboardWizard.ViewModel
 
         public EditCommand Edit { get; }
 
+        public ViewImageCommand ViewImage { get; }
+
         public event PropertyChangedEventHandler PropertyChanged;
 
         public SnippetViewModel(Snippet snippet, State state, ISnippetHost host)
@@ -73,6 +77,7 @@ namespace ClipboardWizard.ViewModel
             Delete = new(this);
             Edit = new(this);
             Lock = new(this);
+            ViewImage = new(this);
 
             // Several tile bindings (e.g. the text label) bind to the whole Snippet object
             // rather than a specific nested property, so they only refresh on OUR PropertyChanged
@@ -129,6 +134,18 @@ namespace ClipboardWizard.ViewModel
             // category change also has to move this snippet between ICategorySection.Snippets
             // collections (what the accordion actually displays) - not just update the id.
             await _host.AssignCategoryAsync(this, editSnippetViewModel.SelectedCategoryId);
+        }
+
+        /// <summary>
+        /// Opens a modeless viewer for this image snippet. Modeless on purpose: it's
+        /// read-only, so there's nothing to confirm and no reason to block the main window.
+        /// </summary>
+        internal void ShowImageViewer()
+        {
+            BitmapSource image = ImageCodec.DecodeToBitmapImage(Snippet.ImageData);
+            string title = string.IsNullOrWhiteSpace(Snippet.Description) ? "Image" : Snippet.Description;
+
+            new ImageViewerView(image, title, Application.Current.MainWindow).Show();
         }
 
         /// <summary>Drag-and-drop reordering: moves this snippet immediately before/after <paramref name="target"/>.</summary>
