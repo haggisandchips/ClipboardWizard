@@ -5,6 +5,31 @@ Notable changes to Clipboard Wizard. Format loosely follows
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-14
+
+### Added
+
+- Copied images keep their transparency. When the app you copy from also
+  offers the image as PNG (browsers, Office and most image editors do),
+  the snippet keeps that PNG; copying the snippet back offers the PNG to
+  apps that understand it, plus a plain bitmap for apps that don't.
+- Images copied only as PNG, with no plain bitmap, are now recognised.
+
+### Fixed
+
+- Clicking a pasted image's tile copied it, but the tile went back to
+  inactive as soon as the mouse left it, and with Recording on the image
+  was saved again as a duplicate. The app compared two different encodings
+  of the same picture.
+- The window lagged after every click or key press while an image was on
+  the clipboard, by around 50 ms per category, because every Paste button
+  read the whole image just to decide whether it should be enabled.
+- Paste buttons kept the enabled state they had before you copied
+  something in another app, so the first click on one could do nothing.
+- Clicks on a tile were sometimes lost: a slight mouse movement during the
+  click started a drag to reorder the tile instead. A drag now needs about
+  12 px of movement rather than 4.
+
 ## [1.8.0] - 2026-12-14
 
 ### Added
