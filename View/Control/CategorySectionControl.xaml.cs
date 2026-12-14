@@ -99,10 +99,9 @@ namespace ClipboardWizard.View.Control
                 return;
             }
 
-            Vector dragged = _dragStartPoint - e.GetPosition(null);
-
-            if (Math.Abs(dragged.X) < SystemParameters.MinimumHorizontalDragDistance &&
-                Math.Abs(dragged.Y) < SystemParameters.MinimumVerticalDragDistance)
+            // Also covers the header's own buttons (Paste, New Snippet, Edit, Delete), which sit
+            // inside it: a drag starting from a wobbly click on one would swallow that click too.
+            if (!DragGesture.IsDrag(_dragStartPoint - e.GetPosition(null)))
             {
                 return;
             }

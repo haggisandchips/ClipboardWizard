@@ -1,9 +1,9 @@
-using ClipboardWizard.View.Control;
+using ClipboardWizard.View;
 using System.Windows;
 
 namespace ClipboardWizard.Tests.View
 {
-    public class SnippetControlTests
+    public class DragGestureTests
     {
         private static double DragX => SystemParameters.MinimumHorizontalDragDistance;
         private static double DragY => SystemParameters.MinimumVerticalDragDistance;
@@ -12,17 +12,17 @@ namespace ClipboardWizard.Tests.View
         public void IsDrag_FalseForAWobbleOfWindowsOwnDragDistance()
         {
             // Windows' own drag distance used to start a drag, which swallowed the click.
-            Assert.False(SnippetControl.IsDrag(new Vector(DragX, DragY)));
-            Assert.False(SnippetControl.IsDrag(new Vector(-DragX * 2, DragY * 2)));
+            Assert.False(DragGesture.IsDrag(new Vector(DragX, DragY)));
+            Assert.False(DragGesture.IsDrag(new Vector(-DragX * 2, DragY * 2)));
         }
 
         [Fact]
         public void IsDrag_TrueOnceEitherAxisReachesTheThreshold()
         {
-            double multiplier = SnippetControl.DragDistanceMultiplier;
+            double multiplier = DragGesture.DistanceMultiplier;
 
-            Assert.True(SnippetControl.IsDrag(new Vector(DragX * multiplier, 0)));
-            Assert.True(SnippetControl.IsDrag(new Vector(0, -DragY * multiplier)));
+            Assert.True(DragGesture.IsDrag(new Vector(DragX * multiplier, 0)));
+            Assert.True(DragGesture.IsDrag(new Vector(0, -DragY * multiplier)));
         }
     }
 }

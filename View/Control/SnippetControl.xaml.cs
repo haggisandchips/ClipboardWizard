@@ -17,26 +17,11 @@ namespace ClipboardWizard.View.Control
     /// </summary>
     public partial class SnippetControl : UserControl
     {
-        /// <summary>
-        /// How far, as a multiple of Windows' own drag distance (4 px by default), the mouse
-        /// must move with the button held before a press becomes a drag. Clicking a tile is the
-        /// app's main action and reordering a rare one, and a started drag swallows the click
-        /// (the drag loop takes the mouse away from the button, so it never sees the release) -
-        /// at Windows' 4 px a slight wobble or a touchpad tap lost clicks.
-        /// </summary>
-        internal const double DragDistanceMultiplier = 3;
-
         private Point? _dragStartPoint;
 
         public SnippetControl()
         {
             InitializeComponent();
-        }
-
-        internal static bool IsDrag(Vector moved)
-        {
-            return Math.Abs(moved.X) >= SystemParameters.MinimumHorizontalDragDistance * DragDistanceMultiplier
-                || Math.Abs(moved.Y) >= SystemParameters.MinimumVerticalDragDistance * DragDistanceMultiplier;
         }
 
         private void Root_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -57,7 +42,7 @@ namespace ClipboardWizard.View.Control
                 return;
             }
 
-            if (!IsDrag(start - e.GetPosition(null)))
+            if (!DragGesture.IsDrag(start - e.GetPosition(null)))
             {
                 return;
             }

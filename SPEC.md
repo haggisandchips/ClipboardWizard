@@ -128,7 +128,9 @@ category, and can't be deleted or reordered.
   precisely, in one gesture.
 - **Reorder** — category sections are reordered by dragging one section
   onto another (anywhere in its bounds, not just the header), with the same
-  drop-indicator and no-op-suppression behaviour as snippet tiles.
+  drop-indicator and no-op-suppression behaviour as snippet tiles, and the
+  same 12 px before a press on the header becomes a drag, so a slightly
+  wobbly click still expands/collapses it or reaches a header button.
 
 **Sharing.** A category can be marked **Shared** (a checkbox in the New or
 Edit Category dialog) to sync its snippets - text and images - to a
