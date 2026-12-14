@@ -6,7 +6,22 @@ namespace ClipboardWizard.Tests.Fakes
     {
         public event EventHandler<ClipboardContent>? ContentCopied;
 
-        public ClipboardContent? CurrentContent { get; set; }
+        private ClipboardContent? _currentContent;
+
+        public ClipboardContent? CurrentContent
+        {
+            get
+            {
+                CurrentContentReads++;
+                return _currentContent;
+            }
+            set => _currentContent = value;
+        }
+
+        /// <summary>How many times CurrentContent was read - the expensive clipboard read.</summary>
+        public int CurrentContentReads { get; private set; }
+
+        public bool ContainsImage => _currentContent is { Type: ClipboardContentType.Image, ImageData.Length: > 0 };
 
         public void RaiseTextCopied(string text)
         {

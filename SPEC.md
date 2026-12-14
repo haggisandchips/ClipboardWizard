@@ -16,6 +16,13 @@ marked Active (highlighted) if its content matches the new clipboard
 content exactly (same text, or byte-identical image), otherwise Inactive.
 Text and image snippets never match each other. At most the snippets
 matching the current clipboard content are shown Active at any one time.
+Copying a snippet from its tile always leaves that snippet Active.
+
+**Image transparency.** When the app copying an image also offers it as
+PNG (browsers, Office and most image editors do), the snippet keeps that
+PNG, transparency included; otherwise it's saved from the plain bitmap,
+which has none. Copying an image snippet offers both the PNG, for apps that
+keep transparency, and a plain bitmap for apps that don't read PNG.
 
 **Recording.** A "Recording" toggle in the window chrome. While on, any
 clipboard text or image that doesn't match an existing snippet is

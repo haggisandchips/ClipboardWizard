@@ -5,7 +5,6 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows;
 using System.Windows.Input;
-using System.Windows.Media.Imaging;
 
 namespace ClipboardWizard.ViewModel.Command
 {
@@ -50,14 +49,15 @@ namespace ClipboardWizard.ViewModel.Command
             }
         }
 
-        private static void SetClipboard(Snippet snippet)
+        internal static void SetClipboard(Snippet snippet)
         {
             if (snippet.Type == SnippetType.Image)
             {
-                BitmapImage image = ImageCodec.DecodeToBitmapImage(snippet.ImageData);
-                if (image != null)
+                DataObject data = ClipboardImage.CreateDataObject(snippet.ImageData);
+                if (data != null)
                 {
-                    Clipboard.SetImage(image);
+                    // copy: true keeps the image on the clipboard after this app exits.
+                    Clipboard.SetDataObject(data, true);
                 }
             }
             else
