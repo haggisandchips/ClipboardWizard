@@ -16,6 +16,11 @@ dotnet run --project ClipboardWizard.csproj
 dotnet test ClipboardWizard.Tests/ClipboardWizard.Tests.csproj
 ```
 
+`ClipboardRoundTripTests` use the real Windows clipboard (overwriting it), so
+they're skipped unless `CLIPBOARDWIZARD_CLIPBOARD_TESTS=1` is set - CI runs
+without it. Run them whenever clipboard reading or writing changes; they are
+what proves an image snippet still matches its own copy.
+
 Windows only (WPF). `ClipboardWizard.Tests` lives under the main project's
 own directory, so its files are excluded from the main `.csproj` via an
 explicit `<Compile Remove>` — if you add a third project under this root,
@@ -82,9 +87,11 @@ is small enough not to need one):
   SQLite persistence, one reused connection), `IClipboardMonitor`/
   `SharpClipboardMonitor` (wraps the third-party SharpClipboard so the rest
   of the app depends on our own interface, and our own `ClipboardContent`
-  type, instead), `ImageCodec` (the one place that knows snippet images are
-  PNG-encoded), `Logger` (best-effort file logging), `ISettingsService`/
-  `SettingsService` (Firestore credentials, DPAPI-encrypted at rest).
+  type, instead), `ClipboardImage` (the one place images are read off and
+  written to the clipboard - see Conventions), `ImageCodec` (the one place
+  that knows snippet images are PNG-encoded), `Logger` (best-effort file
+  logging), `ISettingsService`/`SettingsService` (Firestore credentials,
+  DPAPI-encrypted at rest).
   `Service/Firestore/` holds the category-sharing sync engine:
   `IFirestoreSyncService`/`FirestoreSyncService` wraps the official
   `Google.Cloud.Firestore` SDK (credential setup, two realtime `Listen()`
@@ -119,7 +126,7 @@ unhandled exception in async void would otherwise crash the app silently.
   mocking library — the interfaces are small enough that this stays cheap.
   `SnippetRepositoryTests` is the exception: it exercises the real SQLite
   path against a temp file, since that mapping is the one thing worth
-  testing for real.
+  testing for real; so is `ClipboardRoundTripTests` (opt-in, see above).
 - `InternalsVisibleTo` exposes `internal` ViewModel members to the test
   project so async command-backing methods can be awaited directly in
   tests, instead of trying to await `ICommand.Execute`'s `async void`.
@@ -136,6 +143,17 @@ unhandled exception in async void would otherwise crash the app silently.
   `OnRemote*` methods) deliberately bypasses them and calls the raw
   repository + collection mutation instead, so applying a remote change
   can never loop back out as an outbound push.
+- Every clipboard image read - Paste/`CurrentContent` and the
+  clipboard-changed event alike - goes through `ClipboardImage.Read`, and
+  copying a snippet writes its stored PNG bytes verbatim (under the "PNG"
+  format, plus a plain bitmap) via `ClipboardImage.CreateDataObject`. Image
+  matching is byte-exact, so this is what makes a snippet match its own copy:
+  don't add a second read path or re-encode on the way out. (The event path
+  used to encode SharpClipboard's own image instead, which never matched.)
+  Never read clipboard data from a `CanExecute`: WPF re-runs every command's
+  `CanExecute` after every click and key press, and reading a screenshot
+  costs ~50 ms, once per Paste button. Use `IClipboardMonitor.ContainsImage`
+  (formats only, nearly free) there instead.
 - `SnippetRepository` relies on sqlite-net-pcl adding missing columns via
   `ALTER TABLE` on `CreateTableAsync`, so adding a new `Snippet` property is
   schema-compatible with existing databases for free — no migration code

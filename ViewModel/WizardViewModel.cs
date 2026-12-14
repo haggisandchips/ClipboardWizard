@@ -10,6 +10,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Threading;
 
 namespace ClipboardWizard.ViewModel
@@ -60,7 +61,12 @@ namespace ClipboardWizard.ViewModel
 
         public OpenSettingsCommand OpenSettings { get; }
 
-        public bool HasSaveableClipboardContent => IsSaveable(_clipboardMonitor.CurrentContent);
+        /// <summary>
+        /// Backs every Paste button's CanExecute (one per category, plus the main one), which
+        /// WPF re-checks after every click and key press - so an image is judged from the
+        /// clipboard's formats alone instead of being read and PNG-encoded once per button.
+        /// </summary>
+        public bool HasSaveableClipboardContent => _clipboardMonitor.ContainsImage || IsSaveable(_clipboardMonitor.CurrentContent);
 
         public event PropertyChangedEventHandler PropertyChanged;
 
@@ -416,6 +422,11 @@ namespace ClipboardWizard.ViewModel
         private void ClipboardMonitor_ContentCopied(object sender, ClipboardContent content)
         {
             bool matched = RefreshSnippetStates(content);
+
+            // WPF only re-checks CanExecute after input in this window, so without this the
+            // Paste buttons kept the enabled state from before the copy - and the first click
+            // after copying in another app could land on a still-disabled button and be lost.
+            CommandManager.InvalidateRequerySuggested();
 
             if (!matched && Recording && IsSaveable(content))
             {

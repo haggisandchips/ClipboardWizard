@@ -215,6 +215,20 @@ namespace ClipboardWizard.Tests.ViewModel
         }
 
         [Fact]
+        public async Task HasSaveableClipboardContent_ForImage_DoesNotReadTheImage()
+        {
+            // It backs every Paste button's CanExecute, re-run after every click: reading
+            // (PNG-encoding) a screenshot there once per button made the whole UI lag.
+            var (viewModel, _, clipboard) = CreateSut();
+            await viewModel.LoadAsync();
+            clipboard.CurrentContent = new ClipboardContent { Type = ClipboardContentType.Image, ImageData = [1] };
+            int readsBefore = clipboard.CurrentContentReads;
+
+            Assert.True(viewModel.HasSaveableClipboardContent);
+            Assert.Equal(readsBefore, clipboard.CurrentContentReads);
+        }
+
+        [Fact]
         public async Task RemoveSnippetAsync_DeletesAndPersists()
         {
             var (viewModel, repository, _) = CreateSut();

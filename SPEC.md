@@ -16,6 +16,13 @@ marked Active (highlighted) if its content matches the new clipboard
 content exactly (same text, or byte-identical image), otherwise Inactive.
 Text and image snippets never match each other. At most the snippets
 matching the current clipboard content are shown Active at any one time.
+Copying a snippet from its tile always leaves that snippet Active.
+
+**Image transparency.** When the app copying an image also offers it as
+PNG (browsers, Office and most image editors do), the snippet keeps that
+PNG, transparency included; otherwise it's saved from the plain bitmap,
+which has none. Copying an image snippet offers both the PNG, for apps that
+keep transparency, and a plain bitmap for apps that don't read PNG.
 
 **Recording.** A "Recording" toggle in the window chrome. While on, any
 clipboard text or image that doesn't match an existing snippet is
@@ -84,7 +91,10 @@ dragged tile will land - hovering the left half inserts before that tile,
 the right half inserts after, regardless of which direction it was dragged
 from. The indicator (and the drop itself) is suppressed for a position that
 wouldn't actually move the tile - dropping it on itself, or on the near
-side of its immediate neighbour on either side.
+side of its immediate neighbour on either side. A drag only starts once
+the mouse has moved three times Windows' drag distance (about 12 px) with
+the button held, so a slightly wobbly click still copies the snippet
+instead of turning into a drag that goes nowhere.
 
 **Categories.** Snippets are organized into user-defined categories, shown
 as an accordion: each category is a full-width, expandable/collapsible

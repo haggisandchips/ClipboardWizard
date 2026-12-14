@@ -17,11 +17,26 @@ namespace ClipboardWizard.View.Control
     /// </summary>
     public partial class SnippetControl : UserControl
     {
-        private Point _dragStartPoint;
+        /// <summary>
+        /// How far, as a multiple of Windows' own drag distance (4 px by default), the mouse
+        /// must move with the button held before a press becomes a drag. Clicking a tile is the
+        /// app's main action and reordering a rare one, and a started drag swallows the click
+        /// (the drag loop takes the mouse away from the button, so it never sees the release) -
+        /// at Windows' 4 px a slight wobble or a touchpad tap lost clicks.
+        /// </summary>
+        internal const double DragDistanceMultiplier = 3;
+
+        private Point? _dragStartPoint;
 
         public SnippetControl()
         {
             InitializeComponent();
+        }
+
+        internal static bool IsDrag(Vector moved)
+        {
+            return Math.Abs(moved.X) >= SystemParameters.MinimumHorizontalDragDistance * DragDistanceMultiplier
+                || Math.Abs(moved.Y) >= SystemParameters.MinimumVerticalDragDistance * DragDistanceMultiplier;
         }
 
         private void Root_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -29,21 +44,25 @@ namespace ClipboardWizard.View.Control
             _dragStartPoint = e.GetPosition(null);
         }
 
+        private void Root_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            _dragStartPoint = null;
+        }
+
         private void Root_PreviewMouseMove(object sender, MouseEventArgs e)
         {
-            if (e.LeftButton != MouseButtonState.Pressed || DataContext is not SnippetViewModel snippetViewModel)
+            // Only a press that started on this tile can become a drag of it.
+            if (_dragStartPoint is not Point start || e.LeftButton != MouseButtonState.Pressed || DataContext is not SnippetViewModel snippetViewModel)
             {
                 return;
             }
 
-            Vector dragged = _dragStartPoint - e.GetPosition(null);
-
-            if (Math.Abs(dragged.X) < SystemParameters.MinimumHorizontalDragDistance &&
-                Math.Abs(dragged.Y) < SystemParameters.MinimumVerticalDragDistance)
+            if (!IsDrag(start - e.GetPosition(null)))
             {
                 return;
             }
 
+            _dragStartPoint = null;
             DataObject dragData = new(DragDropFormats.Snippet, snippetViewModel);
             _ = DragDrop.DoDragDrop(this, dragData, DragDropEffects.Move);
         }
