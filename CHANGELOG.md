@@ -5,6 +5,18 @@ Notable changes to Clipboard Wizard. Format loosely follows
 
 ## [Unreleased]
 
+### Changed
+
+- Buttons that open the New Snippet dialog now show a **+** instead of a
+  pencil, and buttons that save the clipboard straight away show an
+  outlined clipboard instead of a **+**.
+- A category's Edit button is now a pencil instead of a wrench, matching a
+  snippet's Edit button, so the pencil means Edit everywhere.
+- Every icon button now has a tooltip, as do the Recording toggle and New
+  Category. The tooltip still shows on a disabled button and says why it
+  is disabled (a locked snippet's Delete, the Lock button during its
+  3-second delete window, Paste with nothing saveable on the clipboard).
+
 ## [1.7.0] - 2026-10-07
 
 ### Changed

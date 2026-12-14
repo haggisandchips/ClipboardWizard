@@ -36,7 +36,8 @@
     
     <mah:MetroWindow.RightWindowCommands>
         <mah:WindowCommands x:Name="RightWindowCommandsHost">
-            <mah:ToggleSwitch  OnContent="Recording ON" OffContent="Recording OFF" IsOn="{Binding Recording, Mode=TwoWay}" Foreground="White" />
+            <mah:ToggleSwitch  OnContent="Recording ON" OffContent="Recording OFF" IsOn="{Binding Recording, Mode=TwoWay}" Foreground="White"
+                               ToolTip="When on, anything new you copy is saved as a snippet automatically" />
             <Button Command="{Binding OpenSettings}" Focusable="False" ToolTip="Firebase Settings">
                 <fa5:FontAwesome Icon="Solid_Cog" Foreground="White" />
             </Button>
@@ -46,15 +47,30 @@
     <DockPanel>
         <DockPanel DockPanel.Dock="Bottom" Margin="5">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                <Button Command="{Binding AddSnippet}" Focusable="False" ToolTip="New Snippet" Margin="0 0 5 0">
-                    <fa5:FontAwesome Icon="Solid_PencilAlt" />
-                </Button>
-                <Button Command="{Binding SaveClipboardContents}" Focusable="False" ToolTip="Add">
+                <!-- Plus = opens the New Snippet dialog; clipboard = saves the clipboard
+                     straight away, no dialog. The pencil is reserved for editing something
+                     that already exists. -->
+                <Button Command="{Binding AddSnippet}" Focusable="False" ToolTip="New snippet" Margin="0 0 5 0">
                     <fa5:FontAwesome Icon="Solid_Plus" />
+                </Button>
+                <!-- Tooltip set via the Style (not the attribute) so the disabled-state
+                     trigger can override it - a local value would always win. -->
+                <Button Command="{Binding SaveClipboardContents}" Focusable="False" ToolTipService.ShowOnDisabled="True">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                            <Setter Property="ToolTip" Value="Paste clipboard contents as a new snippet" />
+                            <Style.Triggers>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="ToolTip" Value="Nothing on the clipboard that can be saved" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                    <fa5:FontAwesome Icon="Regular_Clipboard" />
                 </Button>
             </StackPanel>
             <StackPanel Orientation="Horizontal">
-                <Button Command="{Binding AddCategory}" Focusable="False" Content="New Category" />
+                <Button Command="{Binding AddCategory}" Focusable="False" Content="New Category" ToolTip="Create a new category" />
             </StackPanel>
         </DockPanel>
         <DockPanel Margin="5">

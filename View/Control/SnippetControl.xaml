@@ -161,26 +161,53 @@
                 <DockPanel>
                     <ToolBarTray VerticalAlignment="Bottom" Background="Transparent" IsLocked="True">
                         <ToolBar Background="DarkGray">
-                            <Button Command="{Binding Delete}" Background="Transparent" BorderThickness="0">
+                            <!-- Delete is disabled while the snippet is locked, so its tooltip has to
+                                 show on disabled too, or that's exactly when it would explain nothing.
+                                 Tooltip lives in the Style (not an attribute) so the trigger can
+                                 override it; BasedOn keeps the ToolBar's own button look. -->
+                            <Button Command="{Binding Delete}" Background="Transparent" BorderThickness="0" ToolTipService.ShowOnDisabled="True">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                                        <Setter Property="ToolTip" Value="Delete snippet" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Protected}" Value="true">
+                                                <Setter Property="ToolTip" Value="Locked: click the lock icon first to allow deleting" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
                                 <fa5:FontAwesome Icon="Solid_Trash" />
                             </Button>
-                            <Button Command="{Binding Edit}" Background="Transparent" BorderThickness="0">
+                            <Button Command="{Binding Edit}" Background="Transparent" BorderThickness="0" ToolTip="Edit snippet">
                                 <fa5:FontAwesome Icon="Solid_PencilAlt" />
                             </Button>
                         </ToolBar>
                     </ToolBarTray>
                     <ToolBarTray VerticalAlignment="Bottom" Background="Transparent" IsLocked="True" HorizontalAlignment="Right">
                             <ToolBar Background="DarkGray">
-                            <Button Command="{Binding Lock}" Background="Transparent" BorderThickness="0">
+                            <!-- Three tooltip states: locked, never locked, and the 3-second delete
+                                 window after clicking a locked snippet's lock (Locked stays true but
+                                 Protected drops to false, and this button is disabled meanwhile -
+                                 hence ShowOnDisabled). The MultiDataTrigger is last so it wins. -->
+                            <Button Command="{Binding Lock}" Background="Transparent" BorderThickness="0" ToolTipService.ShowOnDisabled="True">
                                 <Button.Style>
                                     <Style TargetType="Button">
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding Protected}" Value="true">
                                                 <Setter Property="Template" Value="{StaticResource LockedIcon}" />
+                                                <Setter Property="ToolTip" Value="Locked so it can't be deleted. Click to allow deleting for 3 seconds." />
                                             </DataTrigger>
                                             <DataTrigger Binding="{Binding Protected}" Value="false">
                                                 <Setter Property="Template" Value="{StaticResource UnlockedIcon}" />
+                                                <Setter Property="ToolTip" Value="Lock so this snippet can't be deleted (permanent)" />
                                             </DataTrigger>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding Protected}" Value="false" />
+                                                    <Condition Binding="{Binding Snippet.Locked}" Value="true" />
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="ToolTip" Value="Deleting allowed for a few seconds, then it locks again" />
+                                            </MultiDataTrigger>
                                         </Style.Triggers>
                                     </Style>
                                 </Button.Style>

@@ -23,11 +23,20 @@ automatically saved as a new snippet. While off, clipboard changes only
 update snippets' Active/Inactive highlighting.
 
 **Manual add.** Two ways to add a snippet without recording:
-- The **+** button saves the current clipboard content (text or image) as
-  a new snippet.
-- The **New Snippet** button opens a dialog to type a description and text
-  content directly (does not require anything to be on the clipboard).
-  Text only — there's no dialog-based way to hand-author an image snippet.
+- The **Paste** button (outlined clipboard icon) saves the current clipboard content
+  (text or image) as a new snippet straight away, with no dialog and no
+  description. It is disabled when the clipboard holds nothing that can be
+  saved.
+- The **New Snippet** button (**+** icon) opens a dialog to type a
+  description and text content directly (does not require anything to be
+  on the clipboard). Text only — there's no dialog-based way to
+  hand-author an image snippet.
+
+Each category's header has the same pair, adding into that category. The
+pencil icon is kept for editing something that already exists (a snippet
+or a category). Every icon button has a tooltip, which still shows while
+the button is disabled and says why it is (for example, a locked snippet's
+Delete).
 
 The **New Category** button (to New Snippet's left) opens the equivalent
 dialog for creating a category: just a name.
