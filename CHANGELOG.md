@@ -5,6 +5,16 @@ Notable changes to Clipboard Wizard. Format loosely follows
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-14
+
+### Fixed
+
+- Clicks on a category header could be lost the same way tile clicks were
+  in 1.8.0: a slight mouse movement started a drag to reorder the
+  category, so the click didn't expand/collapse it, or didn't reach the
+  header button (Paste, New Snippet, Edit, Delete) it was on. Headers now
+  need the same 12 px of movement as tiles before a drag starts.
+
 ## [1.9.0] - 2026-12-14
 
 ### Added
