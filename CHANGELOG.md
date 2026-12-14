@@ -5,6 +5,8 @@ Notable changes to Clipboard Wizard. Format loosely follows
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-14
+
 ### Added
 
 - Image snippets have a magnifying-glass button on their tile that opens a
